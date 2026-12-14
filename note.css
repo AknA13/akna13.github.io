@@ -1,0 +1,53 @@
+.note article { font-size:clamp(16.5px,.62vw + 12px,18px); line-height:1.68; letter-spacing:-.005em; text-wrap:pretty }
+.note h1, .note h2 { font-family:Newsreader,Georgia,serif; font-weight:400; text-wrap:balance; line-height:1.12; color:#172a2f }
+.note h1 { font-size:clamp(2.1rem,6vw,2.94rem); margin:0; letter-spacing:-.037em }
+.note h2 { font-size:clamp(1.68rem,4vw,2rem); margin:1.55em 0 .54em; letter-spacing:-.03em }
+.note p { margin:0 0 1em }
+.note strong { font-weight:600 }
+.note code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.88em }
+.note pre { font-size:clamp(12px,3.65vw,15px); margin:1.55em 0; padding:.3em 0 .3em 1em; border-left:2px solid #78958c; line-height:1.58; break-inside:avoid }
+.note pre code { font-size:inherit }
+.note a { color:inherit; text-decoration:underline; text-decoration-color:#859792; text-decoration-thickness:1px; text-underline-offset:.16em }
+.note a:hover, .note a:focus-visible { color:#aa3015; text-decoration-color:#aa3015 }
+.note .author { color:#526265; margin:.55em 0 2em; font-size:.9em }
+.note .author a { text-decoration:none }
+.note figure { margin:1.65em 0; container-type:inline-size; break-inside:avoid }
+.note figure svg { display:block; width:100%; height:auto; margin:auto; letter-spacing:0 }
+.note .transformer svg { max-width:590px }
+.note .prompt { font-weight:450 }
+.note figcaption { font-size:.86em; line-height:1.45; margin:.85em auto 0; color:#46595b; text-align:center; text-wrap:balance }
+
+@container(max-width:505px) {
+  .note .prompt { font-size:23px }
+  .note .annotation, .note .projection, .note .coord, .note .coordskey, .note .updatehead, .note .legend, .note .framenum, .note .winlabel { font-size:20px; letter-spacing:-.35px }
+  .note .steplabel { font-size:18px; letter-spacing:-.5px }
+  .note .dtitle, .note .ditname, .note .dside { font-size:20px; letter-spacing:-.45px }
+  .note .dblock { font-size:17px; letter-spacing:-.6px }
+  .note .tick { font-size:19px }
+  .note .maptitle { font-size:19px }
+  .note .mapnote { font-size:20px }
+}
+@container(max-width:389px) {
+  .note .prompt { font-size:25px; letter-spacing:-.35px }
+  .note .annotation, .note .coord, .note .coordskey, .note .updatehead, .note .legend, .note .winlabel { font-size:23px; letter-spacing:-.55px }
+  .note .framenum, .note .projection { font-size:21px; letter-spacing:-.7px }
+  .note .dtitle { font-size:22px }
+  .note .ditname, .note .dside { font-size:21px; letter-spacing:-.75px }
+  .note .dblock { font-size:19px; letter-spacing:-.8px }
+  .note .tick { font-size:21.5px }
+  .note .maptitle { font-size:24px; letter-spacing:-.4px }
+  .note .mapnote { font-size:24px }
+}
+@media (max-width:520px){
+  .note figure { margin:1.45em -5px }
+  .note .author { margin:.45em 0 1.5em }
+}
+@media (max-width:355px) {
+  .note figure { margin-inline:-9px }
+}
+@media print {
+  .note article { font-size:11pt; line-height:1.48 }
+  .note figure { margin:1em auto; max-width:32rem }
+  .note .transformer svg { max-width:25rem }
+  .note h1, .note h2 { break-after:avoid }
+}
