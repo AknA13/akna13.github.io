@@ -1,0 +1,113 @@
+@font-face{font-family:Plex;font-weight:100 700;src:url("plex.woff2") format("woff2");font-display:swap}
+
+:root{
+  color-scheme:light;
+  --paper:#faf7ef; --ink:#192b30; --faint:#526265;
+  --red:#d84426; --rust:#b53117; --line:#c9cac0;
+  --gutter:clamp(24px,7vw,112px);
+  font-family:Plex,Helvetica,Arial,sans-serif;
+  font-weight:400; font-size:16px; line-height:1.57;
+  color:var(--ink); background:var(--paper);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+*,*::before,*::after{box-sizing:border-box}
+body,p,figure{margin:0}
+body::before{
+  position:fixed; inset:0; content:""; pointer-events:none; z-index:3; opacity:.055; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23grain)' opacity='.92' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+}
+::selection{background:#f6ccaf;color:#15262c}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--rust)}
+a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.wrap{width:min(1120px,100% - 2 * var(--gutter));margin:auto;min-height:100svh;display:flex;flex-direction:column}
+.intro{display:grid;grid-template-columns:47% 53%;align-items:center;margin:auto 0;padding:44px 0}
+.hello{position:relative;z-index:1;min-width:0;font-size:clamp(16.5px,1.39vw,18px);line-height:1.63;letter-spacing:-.008em;text-wrap:pretty}
+.hello p+p{margin-top:.98em}
+.mentors a{white-space:nowrap}
+.hello strong{font-weight:600}
+.hello a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-color:#81908d}
+.hello a:hover,.hello a:focus-visible{text-decoration-color:var(--rust)}
+.hello .org{white-space:nowrap;font-weight:550;text-decoration-thickness:1.25px;text-decoration-color:currentColor}
+.contact{display:flex;flex-wrap:wrap;align-items:center;gap:0 clamp(19px,5.5vw,29px);margin-top:1em;font-size:1rem;font-weight:500}
+.contact a{display:flex;align-items:center;min-height:42px;text-decoration:none}
+.contact a:hover,.contact a:focus-visible{text-decoration:underline}
+.badge{display:inline-grid;place-items:center;vertical-align:-.23em;inline-size:1.2em;block-size:1.2em;margin-right:.29em;border-radius:.21em;background:#112227}
+.badge img{display:block;width:74%;height:74%;object-fit:contain}
+.openai .badge{background:#141718}
+.openai img,.contrary img,.bair img{filter:brightness(0) invert(1)}
+.bair .badge{background:#003262}
+.bair img{width:87%;height:87%}
+.contrary .badge{background:#184df6}
+.databricks .badge{background:#ec432e}
+.print{width:108%;margin-left:0;position:relative;pointer-events:none}
+#landscape{width:100%;height:auto;display:block}
+
+@media(max-width:940px){
+  :root{--gutter:5.3vw}
+  .intro{grid-template-columns:51% 49%}
+  .hello{font-size:16px;line-height:1.57}
+}
+@media(max-width:760px){
+  :root{--gutter:clamp(20px,6.5vw,45px)}
+  .wrap{max-width:560px}
+  .intro{display:flex;flex-direction:column;align-items:stretch;padding:24px 0}
+  .contact{font-size:15px}
+  .hello{font-size:clamp(16px,3.7vw,17.5px);line-height:1.59}
+  .print{order:-1;margin:0 0 20px;align-self:center;width:min(112%,486px)}
+}
+@media(max-width:365px){
+  .hello{font-size:15.5px}
+  .print{margin-bottom:14px}
+}
+
+/* Shared top navigation */
+@font-face{font-family:Newsreader;font-weight:400;src:url("news.woff2") format("woff2");font-display:swap}
+[hidden]{display:none!important}
+html{scrollbar-gutter:stable}
+.wrap{--top-space:clamp(20px,3.2vw,48px)}
+.tabs{display:flex;justify-content:flex-end;align-items:center;gap:clamp(23px,3vw,38px);padding-top:var(--top-space);font-size:16px;font-weight:500}
+.tabs a{position:relative;display:flex;align-items:center;min-height:44px}
+.tabs a[aria-current]::after{content:"";position:absolute;inset:auto 0 5px;height:1.5px;background:var(--red)}
+.intro{padding-top:30px;padding-bottom:clamp(42px,7vw,100px)}
+
+/* Essay list and reader */
+.reading{width:min(100%,41.5rem);margin:clamp(60px,8vw,112px) auto 90px}
+.reading h1{font:400 clamp(2.2rem,4.4vw,3.3rem)/1.08 Newsreader,Georgia,serif;letter-spacing:-.038em;margin:0;text-wrap:balance}
+.shelf-heading{display:flex;align-items:end;justify-content:space-between;padding-bottom:20px}
+.dinghy{display:block;width:84px;height:auto;flex:none}
+.shelf-heading .dinghy{margin-bottom:4px}
+.titles{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.titles li{border-bottom:1px solid var(--line)}
+.titles a{display:flex;align-items:baseline;justify-content:space-between;gap:1em;padding:22px 0;font-size:clamp(17px,1.65vw,20px);line-height:1.35;font-weight:500;letter-spacing:-.012em}
+.titles small,.byline div{font-size:15px;color:var(--faint);font-weight:400;letter-spacing:0}
+.titles small{white-space:nowrap}
+.titles a:hover span,.titles a:focus-visible span,.afterword a{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:1px;text-underline-offset:.24em}
+.byline{padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:32px}
+.byline div{margin-top:12px}
+.byline span{color:var(--rust);padding-inline:.36em}
+.prose{font-size:clamp(17px,1.5vw,19px);letter-spacing:-.006em;line-height:1.73;text-wrap:pretty}
+.prose p+p{margin-top:1.2em}
+.afterword{display:grid;justify-items:center;gap:16px;margin-top:42px}
+.afterword .dinghy{width:70px}
+.afterword a{display:flex;align-items:center;min-height:44px;font-size:15px;font-weight:500}
+@media (max-width:760px){
+  .wrap{--top-space:14px}
+  .tabs{font-size:15px;gap:clamp(20px,6.4vw,32px)}
+  .intro{padding:12px 0 26px}
+  .reading{margin:52px auto 60px}
+  .shelf-heading{padding-bottom:12px}
+  .shelf-heading .dinghy{width:68px}
+  .titles a{padding:18px 0;gap:6px 12px;flex-wrap:wrap}
+  .byline{margin-bottom:22px;padding-bottom:20px}
+  .byline div{margin-top:10px}
+  .byline div,.titles small{font-size:14px}
+  .prose{line-height:1.65}
+  .afterword{margin-top:30px;gap:10px}
+}
+@media print{
+  .tabs,.afterword{display:none}
+  .reading{margin:0 auto}
+  .prose{font-size:12pt}
+  .prose p{orphans:3;widows:3}
+}
